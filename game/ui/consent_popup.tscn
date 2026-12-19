@@ -1,0 +1,209 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://game/ui/consent_popup.gd" id="1_consent"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gcard"]
+bg_color = Color(0.97, 0.98, 0.99, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.87, 0.92, 1)
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gblue"]
+bg_color = Color(0.102, 0.451, 0.91, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_goutline"]
+bg_color = Color(0.94, 0.96, 0.98, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.75, 0.8, 0.86, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gbox"]
+bg_color = Color(0.92, 0.94, 0.97, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="ConsentPopup" type="CanvasLayer"]
+layer = 40
+script = ExtResource("1_consent")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.05, 0.07, 0.12, 0.72)
+
+[node name="CenterContainer" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Root/CenterContainer"]
+custom_minimum_size = Vector2(860, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gcard")
+
+[node name="Margin" type="MarginContainer" parent="Root/CenterContainer/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 48
+theme_override_constants/margin_top = 42
+theme_override_constants/margin_right = 48
+theme_override_constants/margin_bottom = 42
+
+[node name="VBox" type="VBoxContainer" parent="Root/CenterContainer/Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="AppBadge" type="Label" parent="Root/CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.102, 0.451, 0.91, 1)
+theme_override_font_sizes/font_size = 24
+text = "ECHO COURIER  •  PRIVACY & DATA"
+horizontal_alignment = 1
+
+[node name="Title" type="Label" parent="Root/CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.125, 0.129, 0.141, 1)
+theme_override_font_sizes/font_size = 40
+text = "Your privacy choices"
+horizontal_alignment = 1
+
+[node name="MainView" type="VBoxContainer" parent="Root/CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Body" type="Label" parent="Root/CenterContainer/Card/Margin/VBox/MainView"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.28, 0.3, 0.34, 1)
+theme_override_font_sizes/font_size = 25
+text = "Echo Courier uses local encrypted storage to protect your game progress and Google AdMob to keep the game free. Choose how ads are shown:"
+autowrap_mode = 3
+
+[node name="InfoBox" type="PanelContainer" parent="Root/CenterContainer/Card/Margin/VBox/MainView"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_gbox")
+
+[node name="Margin" type="MarginContainer" parent="Root/CenterContainer/Card/Margin/VBox/MainView/InfoBox"]
+layout_mode = 2
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 18
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 18
+
+[node name="Bullets" type="Label" parent="Root/CenterContainer/Card/Margin/VBox/MainView/InfoBox/Margin"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.18, 0.2, 0.24, 1)
+theme_override_font_sizes/font_size = 23
+text = "• Personalized Ads & Measurement (optional via AdMob)
+• Non-Personalized Ads fallback available anytime
+• SHA-256 Local Save Integrity (on-device only)"
+autowrap_mode = 3
+
+[node name="ConsentButton" type="Button" parent="Root/CenterContainer/Card/Margin/VBox/MainView"]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/normal = SubResource("StyleBoxFlat_gblue")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gblue")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gblue")
+text = "Consent"
+
+[node name="DoNotConsentButton" type="Button" parent="Root/CenterContainer/Card/Margin/VBox/MainView"]
+custom_minimum_size = Vector2(0, 84)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.102, 0.451, 0.91, 1)
+theme_override_font_sizes/font_size = 28
+theme_override_styles/normal = SubResource("StyleBoxFlat_goutline")
+theme_override_styles/hover = SubResource("StyleBoxFlat_goutline")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_goutline")
+text = "Do not consent (Non-Personalized Ads)"
+
+[node name="ManageButton" type="Button" parent="Root/CenterContainer/Card/Margin/VBox/MainView"]
+custom_minimum_size = Vector2(0, 70)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.35, 0.4, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_goutline")
+theme_override_styles/hover = SubResource("StyleBoxFlat_goutline")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_goutline")
+text = "Manage options"
+
+[node name="OptionsView" type="VBoxContainer" parent="Root/CenterContainer/Card/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="PersonalizedRow" type="HBoxContainer" parent="Root/CenterContainer/Card/Margin/VBox/OptionsView"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Root/CenterContainer/Card/Margin/VBox/OptionsView/PersonalizedRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.15, 0.16, 0.18, 1)
+theme_override_font_sizes/font_size = 28
+text = "Personalized Ads (AdMob)"
+
+[node name="PersonalizedToggle" type="CheckButton" parent="Root/CenterContainer/Card/Margin/VBox/OptionsView/PersonalizedRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.1, 0.45, 0.91, 1)
+theme_override_font_sizes/font_size = 26
+text = "OFF"
+
+[node name="IntegrityNote" type="Label" parent="Root/CenterContainer/Card/Margin/VBox/OptionsView"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.32, 0.35, 0.4, 1)
+theme_override_font_sizes/font_size = 23
+text = "Essential Local Storage & SHA-256 Anti-Tamper: Always Active (required for saving coins, upgrades, and skins on-device)."
+autowrap_mode = 3
+
+[node name="SaveChoicesButton" type="Button" parent="Root/CenterContainer/Card/Margin/VBox/OptionsView"]
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_gblue")
+theme_override_styles/hover = SubResource("StyleBoxFlat_gblue")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_gblue")
+text = "Confirm choices"
+
+[node name="BackOptionsButton" type="Button" parent="Root/CenterContainer/Card/Margin/VBox/OptionsView"]
+custom_minimum_size = Vector2(0, 72)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.102, 0.451, 0.91, 1)
+theme_override_font_sizes/font_size = 26
+theme_override_styles/normal = SubResource("StyleBoxFlat_goutline")
+theme_override_styles/hover = SubResource("StyleBoxFlat_goutline")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_goutline")
+text = "Back"

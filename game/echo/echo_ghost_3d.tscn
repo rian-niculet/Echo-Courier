@@ -1,0 +1,120 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://game/echo/echo_ghost_3d.gd" id="1_e3d"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hit"]
+radius = 0.58
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_near"]
+radius = 2.1
+
+[sub_resource type="TorusMesh" id="TorusMesh_wheel"]
+inner_radius = 0.22
+outer_radius = 0.31
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame"]
+size = Vector3(0.08, 0.09, 1.05)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_rider"]
+radius = 0.24
+height = 0.74
+
+[sub_resource type="SphereMesh" id="SphereMesh_head"]
+radius = 0.22
+height = 0.42
+
+[sub_resource type="TorusMesh" id="TorusMesh_haz"]
+inner_radius = 0.6
+outer_radius = 0.74
+
+[sub_resource type="TorusMesh" id="TorusMesh_near"]
+inner_radius = 1.9
+outer_radius = 2.04
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_near"]
+shading_mode = 0
+transparency = 1
+albedo_color = Color(1, 0.86, 0.3, 0.2)
+
+[sub_resource type="TorusMesh" id="TorusMesh_tele"]
+inner_radius = 0.58
+outer_radius = 0.76
+
+[node name="EchoGhost3D" type="Node3D"]
+script = ExtResource("1_e3d")
+
+[node name="TrailMesh" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+
+[node name="TagLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+billboard = 1
+no_depth_test = true
+modulate = Color(1, 0.45, 0.72, 1)
+outline_modulate = Color(0.04, 0.05, 0.1, 1)
+text = "ECHO"
+font_size = 38
+outline_size = 10
+
+[node name="VisualPivot" type="Node3D" parent="."]
+
+[node name="RearWheel" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0.31, -0.52)
+cast_shadow = 0
+mesh = SubResource("TorusMesh_wheel")
+
+[node name="FrontWheel" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0.31, 0.52)
+cast_shadow = 0
+mesh = SubResource("TorusMesh_wheel")
+
+[node name="FrameMesh" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_frame")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.927184, -0.374607, 0, 0.374607, 0.927184, 0, 1.12, -0.04)
+cast_shadow = 0
+mesh = SubResource("CapsuleMesh_rider")
+
+[node name="HeadMesh" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.54, 0.12)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_head")
+
+[node name="HazardRing" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.08, 0)
+cast_shadow = 0
+mesh = SubResource("TorusMesh_haz")
+
+[node name="NearRing" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+cast_shadow = 0
+mesh = SubResource("TorusMesh_near")
+material_override = SubResource("StandardMaterial3D_near")
+
+[node name="TelegraphRing" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+cast_shadow = 0
+mesh = SubResource("TorusMesh_tele")
+
+[node name="HitArea" type="Area3D" parent="."]
+collision_layer = 4
+collision_mask = 2
+monitoring = false
+monitorable = true
+
+[node name="HitShape" type="CollisionShape3D" parent="HitArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("SphereShape3D_hit")
+
+[node name="NearMissArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+monitorable = false
+
+[node name="NearShape" type="CollisionShape3D" parent="NearMissArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("SphereShape3D_near")

@@ -1,0 +1,144 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/ui/settings_ui.gd" id="1_settings"]
+
+[node name="SettingsUI" type="CanvasLayer"]
+layer = 30
+script = ExtResource("1_settings")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.04, 0.07, 0.78)
+
+[node name="CenterContainer" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Root/CenterContainer"]
+custom_minimum_size = Vector2(840, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/CenterContainer/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 36
+
+[node name="VBox" type="VBoxContainer" parent="Root/CenterContainer/Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Root/CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.32, 1)
+theme_override_font_sizes/font_size = 48
+text = "OPTIONS & PRIVACY"
+horizontal_alignment = 1
+
+[node name="SfxCard" type="PanelContainer" parent="Root/CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="Root/CenterContainer/Card/Margin/VBox/SfxCard"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Root/CenterContainer/Card/Margin/VBox/SfxCard/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "  Sound Effects (SFX)"
+
+[node name="SfxToggle" type="CheckButton" parent="Root/CenterContainer/Card/Margin/VBox/SfxCard/Row"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+button_pressed = true
+text = "ON"
+
+[node name="ShakeCard" type="PanelContainer" parent="Root/CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="Root/CenterContainer/Card/Margin/VBox/ShakeCard"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Root/CenterContainer/Card/Margin/VBox/ShakeCard/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "  Camera Shake"
+
+[node name="ShakeToggle" type="CheckButton" parent="Root/CenterContainer/Card/Margin/VBox/ShakeCard/Row"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+button_pressed = true
+text = "ON"
+
+[node name="HitstopCard" type="PanelContainer" parent="Root/CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="Root/CenterContainer/Card/Margin/VBox/HitstopCard"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Root/CenterContainer/Card/Margin/VBox/HitstopCard/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "  Impact Freeze (Hit-Stop)"
+
+[node name="HitstopToggle" type="CheckButton" parent="Root/CenterContainer/Card/Margin/VBox/HitstopCard/Row"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+button_pressed = true
+text = "ON"
+
+[node name="JoystickCard" type="PanelContainer" parent="Root/CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+
+[node name="Row" type="HBoxContainer" parent="Root/CenterContainer/Card/Margin/VBox/JoystickCard"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="Root/CenterContainer/Card/Margin/VBox/JoystickCard/Row"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "  Responsive Swipe Steer"
+
+[node name="JoystickToggle" type="CheckButton" parent="Root/CenterContainer/Card/Margin/VBox/JoystickCard/Row"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+button_pressed = true
+text = "ON"
+
+[node name="PrivacyButton" type="Button" parent="Root/CenterContainer/Card/Margin/VBox"]
+custom_minimum_size = Vector2(0, 76)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "PRIVACY & CONSENT (Non-Personalized)"
+
+[node name="ClearEchoesButton" type="Button" parent="Root/CenterContainer/Card/Margin/VBox"]
+custom_minimum_size = Vector2(0, 74)
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+text = "RESET RECORDED ECHOES"
+
+[node name="CloseButton" type="Button" parent="Root/CenterContainer/Card/Margin/VBox"]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+theme_override_font_sizes/font_size = 34
+text = "BACK"

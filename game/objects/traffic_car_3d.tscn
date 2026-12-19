@@ -1,0 +1,136 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://game/objects/traffic_car_3d.gd" id="1_car"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_body"]
+size = Vector3(1.56, 0.56, 3.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_cabin"]
+size = Vector3(1.32, 0.48, 1.75)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_glass"]
+albedo_color = Color(0.14, 0.22, 0.34, 1)
+roughness = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_glass"]
+size = Vector3(1.36, 0.34, 1.82)
+
+[sub_resource type="BoxMesh" id="BoxMesh_taxi"]
+size = Vector3(0.46, 0.18, 0.24)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_taxi"]
+albedo_color = Color(1, 0.88, 0.24, 1)
+emission_enabled = true
+emission = Color(1, 0.84, 0.2, 1)
+emission_energy_multiplier = 1.2
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wheel"]
+top_radius = 0.28
+bottom_radius = 0.28
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tire"]
+albedo_color = Color(0.1, 0.11, 0.14, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_light"]
+size = Vector3(0.34, 0.16, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_head"]
+shading_mode = 0
+albedo_color = Color(1, 0.97, 0.82, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tail"]
+shading_mode = 0
+albedo_color = Color(1, 0.18, 0.22, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hit"]
+size = Vector3(1.42, 1.1, 3.05)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_near"]
+size = Vector3(3.1, 1.5, 4.4)
+
+[node name="TrafficCar3D" type="Node3D"]
+script = ExtResource("1_car")
+
+[node name="VisualRoot" type="Node3D" parent="."]
+
+[node name="BodyMesh" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+mesh = SubResource("BoxMesh_body")
+
+[node name="CabinMesh" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, -0.15)
+mesh = SubResource("BoxMesh_cabin")
+
+[node name="GlassMesh" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, -0.15)
+mesh = SubResource("BoxMesh_glass")
+material_override = SubResource("StandardMaterial3D_glass")
+
+[node name="TaxiSign" type="MeshInstance3D" parent="VisualRoot"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, -0.1)
+mesh = SubResource("BoxMesh_taxi")
+material_override = SubResource("StandardMaterial3D_taxi")
+
+[node name="WheelFL" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, -0.76, 0.28, 1.0)
+mesh = SubResource("CylinderMesh_wheel")
+material_override = SubResource("StandardMaterial3D_tire")
+
+[node name="WheelFR" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.76, 0.28, 1.0)
+mesh = SubResource("CylinderMesh_wheel")
+material_override = SubResource("StandardMaterial3D_tire")
+
+[node name="WheelRL" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, -0.76, 0.28, -1.0)
+mesh = SubResource("CylinderMesh_wheel")
+material_override = SubResource("StandardMaterial3D_tire")
+
+[node name="WheelRR" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0.76, 0.28, -1.0)
+mesh = SubResource("CylinderMesh_wheel")
+material_override = SubResource("StandardMaterial3D_tire")
+
+[node name="HeadlightL" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.45, 1.64)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_light")
+material_override = SubResource("StandardMaterial3D_head")
+
+[node name="HeadlightR" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0.45, 1.64)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_light")
+material_override = SubResource("StandardMaterial3D_head")
+
+[node name="TaillightL" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.48, 0.45, -1.64)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_light")
+material_override = SubResource("StandardMaterial3D_tail")
+
+[node name="TaillightR" type="MeshInstance3D" parent="VisualRoot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.48, 0.45, -1.64)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_light")
+material_override = SubResource("StandardMaterial3D_tail")
+
+[node name="HitArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="HitShape" type="CollisionShape3D" parent="HitArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_hit")
+
+[node name="NearMissArea" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+
+[node name="NearShape" type="CollisionShape3D" parent="NearMissArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("BoxShape3D_near")

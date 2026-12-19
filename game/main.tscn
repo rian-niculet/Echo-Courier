@@ -1,0 +1,51 @@
+[gd_scene load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://game/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://game/arena/endless_street_3d.tscn" id="2_street"]
+[ext_resource type="PackedScene" path="res://game/player/player_3d.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://game/objects/pickup_zone_3d.tscn" id="4_pickup"]
+[ext_resource type="PackedScene" path="res://game/objects/dropoff_zone_3d.tscn" id="5_dropoff"]
+[ext_resource type="PackedScene" path="res://game/ui/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" path="res://game/ui/game_over_popup.tscn" id="7_gameover"]
+[ext_resource type="Script" path="res://core/sfx_synth.gd" id="8_sfx"]
+[ext_resource type="PackedScene" path="res://game/ui/start_menu.tscn" id="9_menu"]
+[ext_resource type="PackedScene" path="res://game/ui/settings_ui.tscn" id="10_settings"]
+[ext_resource type="PackedScene" path="res://game/ui/meta_shop_ui.tscn" id="11_shop"]
+[ext_resource type="PackedScene" path="res://game/ui/consent_popup.tscn" id="12_consent"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.92388, 0.382683, 0, -0.382683, 0.92388, 0, 8.2, 10.5)
+keep_aspect = 0
+fov = 62.0
+
+[node name="EndlessStreet3D" parent="." instance=ExtResource("2_street")]
+
+[node name="PickupZone3D" parent="." instance=ExtResource("4_pickup")]
+
+[node name="DropoffZone3D" parent="." instance=ExtResource("5_dropoff")]
+
+[node name="Traffic" type="Node3D" parent="."]
+
+[node name="Echoes" type="Node3D" parent="."]
+
+[node name="Objects" type="Node3D" parent="."]
+
+[node name="Player3D" parent="." instance=ExtResource("3_player")]
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
+
+[node name="StartMenu" parent="." instance=ExtResource("9_menu")]
+
+[node name="GameOverPopup" parent="." instance=ExtResource("7_gameover")]
+
+[node name="MetaShopUI" parent="." instance=ExtResource("11_shop")]
+
+[node name="SettingsUI" parent="." instance=ExtResource("10_settings")]
+
+[node name="ConsentPopup" parent="." instance=ExtResource("12_consent")]
+
+[node name="SfxSynth" type="Node" parent="."]
+script = ExtResource("8_sfx")

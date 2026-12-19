@@ -1,0 +1,321 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/ui/start_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" path="res://game/ui/animated_bike_banner.tscn" id="2_bike"]
+
+[node name="StartMenu" type="CanvasLayer"]
+layer = 15
+script = ExtResource("1_menu")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Backdrop" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.05, 0.09, 0.34)
+
+[node name="CenterContainer" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="MainCard" type="PanelContainer" parent="Root/CenterContainer"]
+custom_minimum_size = Vector2(860, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/CenterContainer/MainCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 42
+theme_override_constants/margin_top = 34
+theme_override_constants/margin_right = 42
+theme_override_constants/margin_bottom = 34
+
+[node name="VBox" type="VBoxContainer" parent="Root/CenterContainer/MainCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Root/CenterContainer/MainCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.32, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.1, 1)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 72
+text = "ECHO COURIER"
+horizontal_alignment = 1
+
+[node name="Tagline" type="Label" parent="Root/CenterContainer/MainCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.86, 0.84, 0.8, 1)
+theme_override_font_sizes/font_size = 24
+text = "SUNSET EXPRESS • DODGE TRAFFIC & YOUR ECHOES"
+horizontal_alignment = 1
+
+[node name="Columns" type="BoxContainer" parent="Root/CenterContainer/MainCard/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 26
+vertical = true
+
+[node name="LeftCol" type="VBoxContainer" parent="Root/CenterContainer/MainCard/Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+
+[node name="AnimatedBikeBanner" parent="Root/CenterContainer/MainCard/Margin/VBox/Columns/LeftCol" instance=ExtResource("2_bike")]
+custom_minimum_size = Vector2(0, 224)
+layout_mode = 2
+
+[node name="BestPanel" type="PanelContainer" parent="Root/CenterContainer/MainCard/Margin/VBox/Columns/LeftCol"]
+layout_mode = 2
+
+[node name="Grid" type="GridContainer" parent="Root/CenterContainer/MainCard/Margin/VBox/Columns/LeftCol/BestPanel"]
+layout_mode = 2
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 10
+columns = 2
+
+[node name="BestScoreKey" type="Label" parent="Root/CenterContainer/MainCard/Margin/VBox/Columns/LeftCol/BestPanel/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.78, 0.88, 1)
+theme_override_font_sizes/font_size = 26
+text = "  TOP SCORE"
+
+[node name="BestScoreValue" type="Label" parent="Root/CenterContainer/MainCard/Margin/VBox/Columns/LeftCol/BestPanel/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.82, 0.24, 1)
+theme_override_font_sizes/font_size = 32
+text = "0  "
+horizontal_alignment = 2
+
+[node name="BestDeliveriesKey" type="Label" parent="Root/CenterContainer/MainCard/Margin/VBox/Columns/LeftCol/BestPanel/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.75, 0.78, 0.88, 1)
+theme_override_font_sizes/font_size = 25
+text = "  MOST DELIVERIES"
+
+[node name="BestDeliveriesValue" type="Label" parent="Root/CenterContainer/MainCard/Margin/VBox/Columns/LeftCol/BestPanel/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.98, 0.96, 0.92, 1)
+theme_override_font_sizes/font_size = 28
+text = "0  "
+horizontal_alignment = 2
+
+[node name="CoinsKey" type="Label" parent="Root/CenterContainer/MainCard/Margin/VBox/Columns/LeftCol/BestPanel/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.82, 0.24, 1)
+theme_override_font_sizes/font_size = 25
+text = "  STASH COINS"
+
+[node name="CoinsValue" type="Label" parent="Root/CenterContainer/MainCard/Margin/VBox/Columns/LeftCol/BestPanel/Grid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.82, 0.24, 1)
+theme_override_font_sizes/font_size = 30
+text = "0  "
+horizontal_alignment = 2
+
+[node name="RightCol" type="VBoxContainer" parent="Root/CenterContainer/MainCard/Margin/VBox/Columns"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="StartButton" type="Button" parent="Root/CenterContainer/MainCard/Margin/VBox/Columns/RightCol"]
+custom_minimum_size = Vector2(0, 108)
+layout_mode = 2
+theme_override_font_sizes/font_size = 42
+text = "RIDE NOW"
+
+[node name="ChallengeButton" type="Button" parent="Root/CenterContainer/MainCard/Margin/VBox/Columns/RightCol"]
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "STREET CHALLENGES"
+
+[node name="ShopButton" type="Button" parent="Root/CenterContainer/MainCard/Margin/VBox/Columns/RightCol"]
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "GARAGE & CONTRACTS"
+
+[node name="SettingsButton" type="Button" parent="Root/CenterContainer/MainCard/Margin/VBox/Columns/RightCol"]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "OPTIONS & PRIVACY"
+
+[node name="HintLabel" type="Label" parent="Root/CenterContainer/MainCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.73, 0.84, 1)
+theme_override_font_sizes/font_size = 20
+text = "Portrait & Landscape Ready • F9 flips orientation on PC"
+horizontal_alignment = 1
+
+[node name="ChallengeCard" type="PanelContainer" parent="Root/CenterContainer"]
+visible = false
+custom_minimum_size = Vector2(860, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/CenterContainer/ChallengeCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 36
+
+[node name="VBox" type="VBoxContainer" parent="Root/CenterContainer/ChallengeCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 18
+
+[node name="Title" type="Label" parent="Root/CenterContainer/ChallengeCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.42, 0.52, 1)
+theme_override_font_sizes/font_size = 46
+text = "STREET CHALLENGES"
+horizontal_alignment = 1
+
+[node name="StormCard" type="PanelContainer" parent="Root/CenterContainer/ChallengeCard/Margin/VBox"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/StormCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/StormCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/StormCard/Margin/VBox"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/StormCard/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "RUSH HOUR  •  1.5x Payout"
+
+[node name="StormBest" type="Label" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/StormCard/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.24, 1)
+theme_override_font_sizes/font_size = 24
+text = "RECORD: 0"
+
+[node name="Desc" type="Label" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/StormCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.79, 0.88, 1)
+theme_override_font_sizes/font_size = 21
+text = "4 rival Echo cyclists race down the boulevard from second 1."
+
+[node name="StormPlayBtn" type="Button" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/StormCard/Margin/VBox"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "START RUSH HOUR"
+
+[node name="BlitzCard" type="PanelContainer" parent="Root/CenterContainer/ChallengeCard/Margin/VBox"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/BlitzCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/BlitzCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/BlitzCard/Margin/VBox"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/BlitzCard/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "SUDDEN DEATH  •  2x Coins"
+
+[node name="BlitzBest" type="Label" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/BlitzCard/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.24, 1)
+theme_override_font_sizes/font_size = 24
+text = "RECORD: 0"
+
+[node name="Desc" type="Label" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/BlitzCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.79, 0.88, 1)
+theme_override_font_sizes/font_size = 21
+text = "16s clock, rapid Dash recharge, one crash ends the shift!"
+
+[node name="BlitzPlayBtn" type="Button" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/BlitzCard/Margin/VBox"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "START SUDDEN DEATH"
+
+[node name="NoDashCard" type="PanelContainer" parent="Root/CenterContainer/ChallengeCard/Margin/VBox"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/NoDashCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="VBox" type="VBoxContainer" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/NoDashCard/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Header" type="HBoxContainer" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/NoDashCard/Margin/VBox"]
+layout_mode = 2
+
+[node name="Name" type="Label" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/NoDashCard/Margin/VBox/Header"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 28
+text = "PURE PEDAL  •  +4.5s / Drop"
+
+[node name="NoDashBest" type="Label" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/NoDashCard/Margin/VBox/Header"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.24, 1)
+theme_override_font_sizes/font_size = 24
+text = "RECORD: 0"
+
+[node name="Desc" type="Label" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/NoDashCard/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.74, 0.79, 0.88, 1)
+theme_override_font_sizes/font_size = 21
+text = "No Dash boost! Pure steering skill & extra Close Call coins."
+
+[node name="NoDashPlayBtn" type="Button" parent="Root/CenterContainer/ChallengeCard/Margin/VBox/NoDashCard/Margin/VBox"]
+custom_minimum_size = Vector2(0, 68)
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "START PURE PEDAL"
+
+[node name="BackButton" type="Button" parent="Root/CenterContainer/ChallengeCard/Margin/VBox"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "BACK"

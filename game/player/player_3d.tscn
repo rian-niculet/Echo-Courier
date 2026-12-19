@@ -1,0 +1,200 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://game/player/player_3d.gd" id="1_p3d"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.38
+height = 1.35
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_hurt"]
+radius = 0.42
+
+[sub_resource type="TorusMesh" id="TorusMesh_wheel"]
+inner_radius = 0.24
+outer_radius = 0.33
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tire"]
+albedo_color = Color(0.12, 0.14, 0.18, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_spoke"]
+size = Vector3(0.05, 0.5, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rim"]
+albedo_color = Color(0.75, 0.84, 0.96, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_frame"]
+size = Vector3(0.07, 0.07, 1.05)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bar"]
+size = Vector3(0.68, 0.06, 0.06)
+
+[sub_resource type="BoxMesh" id="BoxMesh_post"]
+size = Vector3(0.07, 0.65, 0.07)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_taillight"]
+shading_mode = 0
+albedo_color = Color(1, 0.2, 0.28, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tail"]
+size = Vector3(0.16, 0.1, 0.08)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_torso"]
+radius = 0.23
+height = 0.72
+
+[sub_resource type="SphereMesh" id="SphereMesh_helmet"]
+radius = 0.22
+height = 0.42
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_helmet"]
+albedo_color = Color(0.92, 0.96, 1, 1)
+emission_enabled = true
+emission = Color(0.25, 0.85, 1, 1)
+emission_energy_multiplier = 0.5
+
+[sub_resource type="BoxMesh" id="BoxMesh_leg"]
+size = Vector3(0.14, 0.46, 0.14)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pants"]
+albedo_color = Color(0.16, 0.2, 0.28, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pkg"]
+size = Vector3(0.42, 0.42, 0.34)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pkg"]
+albedo_color = Color(1, 0.76, 0.18, 1)
+emission_enabled = true
+emission = Color(1, 0.74, 0.16, 1)
+emission_energy_multiplier = 0.95
+
+[sub_resource type="TorusMesh" id="TorusMesh_aura"]
+inner_radius = 0.68
+outer_radius = 0.82
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mag"]
+shading_mode = 0
+albedo_color = Color(1, 0.86, 0.24, 0.9)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ovd"]
+shading_mode = 0
+albedo_color = Color(0.35, 1, 0.6, 0.9)
+
+[sub_resource type="PrismMesh" id="PrismMesh_arrow"]
+size = Vector3(0.46, 0.56, 0.14)
+
+[node name="Player3D" type="CharacterBody3D"]
+collision_layer = 2
+collision_mask = 0
+motion_mode = 1
+script = ExtResource("1_p3d")
+
+[node name="BodyCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.7, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Hurtbox" type="Area3D" parent="."]
+collision_layer = 2
+collision_mask = 0
+monitoring = false
+
+[node name="HurtShape" type="CollisionShape3D" parent="Hurtbox"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+shape = SubResource("SphereShape3D_hurt")
+
+[node name="TrailMesh" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+
+[node name="GuidePivot" type="Node3D" parent="."]
+visible = false
+
+[node name="ArrowMesh" type="MeshInstance3D" parent="GuidePivot"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0.22, 1.45)
+cast_shadow = 0
+mesh = SubResource("PrismMesh_arrow")
+
+[node name="VisualPivot" type="Node3D" parent="."]
+
+[node name="RearWheelPivot" type="Node3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, -0.54)
+
+[node name="Tire" type="MeshInstance3D" parent="VisualPivot/RearWheelPivot"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("TorusMesh_wheel")
+material_override = SubResource("StandardMaterial3D_tire")
+
+[node name="Spoke" type="MeshInstance3D" parent="VisualPivot/RearWheelPivot"]
+mesh = SubResource("BoxMesh_spoke")
+material_override = SubResource("StandardMaterial3D_rim")
+
+[node name="FrontWheelPivot" type="Node3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, 0.56)
+
+[node name="Tire" type="MeshInstance3D" parent="VisualPivot/FrontWheelPivot"]
+transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("TorusMesh_wheel")
+material_override = SubResource("StandardMaterial3D_tire")
+
+[node name="Spoke" type="MeshInstance3D" parent="VisualPivot/FrontWheelPivot"]
+mesh = SubResource("BoxMesh_spoke")
+material_override = SubResource("StandardMaterial3D_rim")
+
+[node name="BikeFrame" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0.58, 0)
+mesh = SubResource("BoxMesh_frame")
+
+[node name="Fork" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.939693, 0.34202, 0, -0.34202, 0.939693, 0, 0.62, 0.44)
+mesh = SubResource("BoxMesh_post")
+
+[node name="SeatPost" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.965926, -0.258819, 0, 0.258819, 0.965926, 0, 0.6, -0.28)
+mesh = SubResource("BoxMesh_post")
+
+[node name="Handlebar" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.94, 0.36)
+mesh = SubResource("BoxMesh_bar")
+
+[node name="TailLight" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.66, -0.62)
+cast_shadow = 0
+mesh = SubResource("BoxMesh_tail")
+material_override = SubResource("StandardMaterial3D_taillight")
+
+[node name="TorsoMesh" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 0.927184, -0.374607, 0, 0.374607, 0.927184, 0, 1.16, -0.05)
+mesh = SubResource("CapsuleMesh_torso")
+
+[node name="HelmetMesh" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.58, 0.14)
+mesh = SubResource("SphereMesh_helmet")
+material_override = SubResource("StandardMaterial3D_helmet")
+
+[node name="LeftLeg" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.66, -0.08)
+mesh = SubResource("BoxMesh_leg")
+material_override = SubResource("StandardMaterial3D_pants")
+
+[node name="RightLeg" type="MeshInstance3D" parent="VisualPivot"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.66, -0.08)
+mesh = SubResource("BoxMesh_leg")
+material_override = SubResource("StandardMaterial3D_pants")
+
+[node name="PackageMesh" type="MeshInstance3D" parent="VisualPivot"]
+visible = false
+transform = Transform3D(1, 0, 0, 0, 0.927184, -0.374607, 0, 0.374607, 0.927184, 0, 1.24, -0.34)
+mesh = SubResource("BoxMesh_pkg")
+material_override = SubResource("StandardMaterial3D_pkg")
+
+[node name="MagnetRing" type="MeshInstance3D" parent="VisualPivot"]
+visible = false
+transform = Transform3D(1.3, 0, 0, 0, 1, 0, 0, 0, 1.3, 0, 0.1, 0)
+cast_shadow = 0
+mesh = SubResource("TorusMesh_aura")
+material_override = SubResource("StandardMaterial3D_mag")
+
+[node name="OverdriveRing" type="MeshInstance3D" parent="VisualPivot"]
+visible = false
+transform = Transform3D(1.05, 0, 0, 0, 1, 0, 0, 0, 1.05, 0, 0.08, 0)
+cast_shadow = 0
+mesh = SubResource("TorusMesh_aura")
+material_override = SubResource("StandardMaterial3D_ovd")

@@ -1,0 +1,267 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://game/ui/hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dash"]
+bg_color = Color(1, 0.48, 0.18, 0.88)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 6
+border_color = Color(0.72, 0.26, 0.06, 0.95)
+corner_radius_top_left = 100
+corner_radius_top_right = 100
+corner_radius_bottom_right = 100
+corner_radius_bottom_left = 100
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_hud")
+
+[node name="TopBg" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 220.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.06, 0.06, 0.1, 0.0)
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 28.0
+offset_top = 22.0
+offset_right = -28.0
+offset_bottom = 184.0
+grow_horizontal = 2
+theme_override_constants/separation = 16
+mouse_filter = 2
+
+[node name="ScorePill" type="PanelContainer" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="TopBar/ScorePill"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="ScoreTitle" type="Label" parent="TopBar/ScorePill/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.75, 0.86, 1)
+theme_override_font_sizes/font_size = 20
+text = "SCORE"
+
+[node name="ScoreLabel" type="Label" parent="TopBar/ScorePill/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.96, 0.92, 1)
+theme_override_font_sizes/font_size = 46
+text = "0"
+
+[node name="ComboLabel" type="Label" parent="TopBar/ScorePill/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.24, 1)
+theme_override_font_sizes/font_size = 22
+text = "x2 STREAK"
+
+[node name="TimerPill" type="PanelContainer" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="TopBar/TimerPill"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="TimerLabel" type="Label" parent="TopBar/TimerPill/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.96, 0.92, 1)
+theme_override_font_sizes/font_size = 58
+text = "25.0s"
+horizontal_alignment = 1
+
+[node name="ObjectiveLabel" type="Label" parent="TopBar/TimerPill/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2, 0.72, 0.96, 1)
+theme_override_font_sizes/font_size = 20
+text = "GRAB CYAN PARCEL"
+horizontal_alignment = 1
+
+[node name="StatsPill" type="PanelContainer" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="TopBar/StatsPill"]
+layout_mode = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="CoinsLabel" type="Label" parent="TopBar/StatsPill/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.82, 0.24, 1)
+theme_override_font_sizes/font_size = 28
+text = "COINS: 0"
+horizontal_alignment = 2
+
+[node name="EchoesLabel" type="Label" parent="TopBar/StatsPill/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.42, 0.56, 1)
+theme_override_font_sizes/font_size = 24
+text = "ECHOES: 0/5"
+horizontal_alignment = 2
+
+[node name="BuffsLabel" type="Label" parent="."]
+visible = false
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 36.0
+offset_top = 192.0
+offset_right = -36.0
+offset_bottom = 228.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.24, 0.92, 0.68, 1)
+theme_override_font_sizes/font_size = 24
+text = "OVERDRIVE 4.0s"
+horizontal_alignment = 1
+
+[node name="BottomControls" type="Control" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -250.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+
+[node name="BottomBg" type="ColorRect" parent="BottomControls"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.06, 0.1, 0.0)
+
+[node name="DashButton" type="Button" parent="BottomControls"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -216.0
+offset_top = -82.0
+offset_right = -52.0
+offset_bottom = 82.0
+grow_horizontal = 0
+grow_vertical = 2
+focus_mode = 0
+theme_override_colors/font_color = Color(0.98, 0.96, 0.92, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/normal = SubResource("StyleBoxFlat_dash")
+theme_override_styles/hover = SubResource("StyleBoxFlat_dash")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_dash")
+text = "TURBO"
+
+[node name="CooldownBar" type="ProgressBar" parent="BottomControls/DashButton"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -34.0
+offset_right = -30.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+value = 100.0
+show_percentage = false
+
+[node name="CutsceneOverlay" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TopBar" type="ColorRect" parent="CutsceneOverlay"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 130.0
+grow_horizontal = 2
+mouse_filter = 2
+color = Color(0.04, 0.04, 0.07, 0.94)
+
+[node name="BottomBar" type="ColorRect" parent="CutsceneOverlay"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -130.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+color = Color(0.04, 0.04, 0.07, 0.94)
+
+[node name="Banner" type="CenterContainer" parent="CutsceneOverlay"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 150.0
+offset_bottom = 310.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="VBox" type="VBoxContainer" parent="CutsceneOverlay/Banner"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Title" type="Label" parent="CutsceneOverlay/Banner/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.32, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.05, 0.09, 0.95)
+theme_override_constants/outline_size = 10
+theme_override_font_sizes/font_size = 56
+text = "SHIFT START"
+horizontal_alignment = 1
+
+[node name="Subtitle" type="Label" parent="CutsceneOverlay/Banner/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.96, 0.92, 1)
+theme_override_colors/font_outline_color = Color(0.06, 0.05, 0.09, 0.95)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 28
+text = "Tangerine Express on the road!"
+horizontal_alignment = 1
+
+[node name="SkipButton" type="Button" parent="CutsceneOverlay"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -260.0
+offset_top = -106.0
+offset_right = -36.0
+offset_bottom = -28.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 28
+text = "SKIP >>"

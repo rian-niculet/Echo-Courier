@@ -1,0 +1,188 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://game/ui/game_over_popup.gd" id="1_go"]
+
+[node name="GameOverPopup" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_go")
+
+[node name="Root" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.04, 0.04, 0.07, 0.74)
+
+[node name="CenterContainer" type="CenterContainer" parent="Root"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -90.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="Root/CenterContainer"]
+custom_minimum_size = Vector2(820, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Root/CenterContainer/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 42
+theme_override_constants/margin_top = 34
+theme_override_constants/margin_right = 42
+theme_override_constants/margin_bottom = 34
+
+[node name="VBox" type="VBoxContainer" parent="Root/CenterContainer/Card/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Title" type="Label" parent="Root/CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.96, 0.92, 1)
+theme_override_font_sizes/font_size = 54
+text = "TIME'S UP!"
+horizontal_alignment = 1
+
+[node name="ModeLabel" type="Label" parent="Root/CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.62, 0.28, 1)
+theme_override_font_sizes/font_size = 24
+text = "STANDARD RUN"
+horizontal_alignment = 1
+
+[node name="BestBadge" type="Label" parent="Root/CenterContainer/Card/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.84, 0.24, 1)
+theme_override_font_sizes/font_size = 30
+text = "★ NEW PERSONAL RECORD ★"
+horizontal_alignment = 1
+
+[node name="StatsPanel" type="PanelContainer" parent="Root/CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+
+[node name="StatsGrid" type="GridContainer" parent="Root/CenterContainer/Card/Margin/VBox/StatsPanel"]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 12
+columns = 2
+
+[node name="ScoreKey" type="Label" parent="Root/CenterContainer/Card/Margin/VBox/StatsPanel/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.7, 0.75, 0.86, 1)
+theme_override_font_sizes/font_size = 28
+text = "  SCORE"
+
+[node name="ScoreValue" type="Label" parent="Root/CenterContainer/Card/Margin/VBox/StatsPanel/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.98, 0.96, 0.92, 1)
+theme_override_font_sizes/font_size = 36
+text = "0"
+horizontal_alignment = 2
+
+[node name="BestKey" type="Label" parent="Root/CenterContainer/Card/Margin/VBox/StatsPanel/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.7, 0.75, 0.86, 1)
+theme_override_font_sizes/font_size = 28
+text = "  RECORD"
+
+[node name="BestValue" type="Label" parent="Root/CenterContainer/Card/Margin/VBox/StatsPanel/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "0"
+horizontal_alignment = 2
+
+[node name="DeliveriesKey" type="Label" parent="Root/CenterContainer/Card/Margin/VBox/StatsPanel/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.7, 0.75, 0.86, 1)
+theme_override_font_sizes/font_size = 28
+text = "  DELIVERIES"
+
+[node name="DeliveriesValue" type="Label" parent="Root/CenterContainer/Card/Margin/VBox/StatsPanel/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "0"
+horizontal_alignment = 2
+
+[node name="NearMissKey" type="Label" parent="Root/CenterContainer/Card/Margin/VBox/StatsPanel/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.7, 0.75, 0.86, 1)
+theme_override_font_sizes/font_size = 28
+text = "  CLOSE CALLS"
+
+[node name="NearMissValue" type="Label" parent="Root/CenterContainer/Card/Margin/VBox/StatsPanel/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 30
+text = "0"
+horizontal_alignment = 2
+
+[node name="CoinsKey" type="Label" parent="Root/CenterContainer/Card/Margin/VBox/StatsPanel/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.82, 0.24, 1)
+theme_override_font_sizes/font_size = 28
+text = "  COINS EARNED"
+
+[node name="CoinsValue" type="Label" parent="Root/CenterContainer/Card/Margin/VBox/StatsPanel/StatsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 0.82, 0.24, 1)
+theme_override_font_sizes/font_size = 34
+text = "+0"
+horizontal_alignment = 2
+
+[node name="AdRow" type="HBoxContainer" parent="Root/CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="ReviveButton" type="Button" parent="Root/CenterContainer/Card/Margin/VBox/AdRow"]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26
+text = "REVIVE +10s (AD)"
+
+[node name="DoubleCoinsButton" type="Button" parent="Root/CenterContainer/Card/Margin/VBox/AdRow"]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 26
+text = "2X COINS (AD)"
+
+[node name="RetryButton" type="Button" parent="Root/CenterContainer/Card/Margin/VBox"]
+custom_minimum_size = Vector2(0, 98)
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "RIDE AGAIN"
+
+[node name="MenuButton" type="Button" parent="Root/CenterContainer/Card/Margin/VBox"]
+custom_minimum_size = Vector2(0, 78)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "MAIN MENU"
+
+[node name="Hint" type="Label" parent="Root/CenterContainer/Card/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.62, 0.68, 0.78, 1)
+theme_override_font_sizes/font_size = 20
+text = "Tap RIDE AGAIN or press Space / R"
+horizontal_alignment = 1
