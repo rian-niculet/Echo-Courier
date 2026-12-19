@@ -13,6 +13,9 @@ config_version=5
 config/name="Echo Courier"
 run/main_scene="res://game/main.tscn"
 config/features=PackedStringArray("4.5", "GL Compatibility")
+boot_splash/bg_color=Color(0.054902, 0.0666667, 0.105882, 1)
+boot_splash/image="res://store_assets/icon_512.png"
+config/icon="res://store_assets/icon_512.png"
 
 [autoload]
 
